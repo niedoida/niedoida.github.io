@@ -252,7 +252,7 @@
   </table>
   <p class="known">The <a href="https://github.com/niedoida/niedoida/releases/tag/v26.12.0">release notes</a> have the full list of changes.</p>
   <h3 id="known">Known issues in 26.12.0</h3>
-  <p class="lead">Several of these change results. All but the last are fixed on the <a href="https://github.com/niedoida/niedoida/tree/master">master branch</a>, for the next release.</p>
+  <p class="lead">Several of these change results. All but the last two are fixed on the <a href="https://github.com/niedoida/niedoida/tree/master">master branch</a>, for the next release.</p>
   <ul class="issues">
     <li>TDA excitation energies from density functionals are too high: by 0.15 to 0.21 eV for water, and by up to 0.5 eV for some triplets. CIS is not affected.</li>
     <li>Full TDDFT (<code>td: type: rpa</code>), excited-state geometry optimization and dressed CIS crash. Dressed TDA couples double excitations too weakly.</li>
@@ -261,6 +261,7 @@
     <li>An external electric field is applied in the molecule’s standard orientation, not in that of the input.</li>
     <li><code>total_energy</code> leaves out the D3 correction, which is printed as <code>dispersion_energy</code>.</li>
     <li><code>use_input_coords: true</code> stops the calculation.</li>
+    <li>MP2 energies from an ROHF reference (<code>scf: method: rohf</code>) are wrong, and the program gives no warning: it counts unpaired electrons as pairs. The double hybrids <code>b2plyp</code> and <code>mpw2plyp</code> are affected too. Use <code>uhf</code> for these calculations.</li>
     <li>The <code>fragments</code> key does not work, and h&nbsp;functions cannot be used.</li>
   </ul>
 </div></section>
